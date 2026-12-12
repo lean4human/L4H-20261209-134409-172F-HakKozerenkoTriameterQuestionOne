@@ -32,8 +32,8 @@
         "locator": "Section Seven, Question One at packing parameter one, on printed page nineteen of the cited preprint. Theorem One point One gives the packing bound in inequality number one. Corollary Five point One gives the independence-number specialization in inequality number five.",
         "path": "README.md",
         "prior_credit": "Artem Hak and Sergiy Kozerenko posed Question One and gave the distances for a triametral triple in the equality case, as well as examples attaining the independence-number bound. Trureturing contributors proved both directions of the complete split clique-chain classification for packing parameter one.",
-        "revision": "bbe52bc92b0b41069908cd64bede9de1d99559a0",
-        "sha256": "ce6a368817f467237594cc00952a408f8f3e822acb51dfd88d12f42c623898f4"
+        "revision": "ecc2e25dd987c84cbd4cac16c33d4e804d4c6285",
+        "sha256": "90eea3d85bc885cad91cba4a08078ebba96eba689ba151729e3f39e89adeb396"
       },
       "state": "preparing",
       "target_digest": "f56bafcf23e20fbfb08ec5f8d102d51a793f34def485d6976029588c2b26bb80"
