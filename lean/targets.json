@@ -15,12 +15,12 @@
       "reading": {
         "en": {
           "statement": "Let \\(G\\) be a finite simple connected undirected graph with at least three vertices. Write \\(\\alpha(G)\\) for its independence number and \\(\\operatorname{tr}(G)\\) for the maximum, over all triples of vertices, of the sum of their three pairwise distances. Characterize the graphs for which \\(\\operatorname{tr}(G)=4\\alpha(G)-1\\). Prove that this equality holds exactly when the following description applies.\n\nFor each \\(i\\in\\{0,1,2\\}\\), choose an integer \\(q_i\\ge 0\\). Partition the vertex set into nonempty layers \\(L_{i,d}\\) for \\(0\\le d\\le 2q_i\\). The three layers \\(L_{i,0}\\) together form a central clique. For each \\(i\\) and \\(1\\le t\\le q_i\\), the union \\(L_{i,2t-1}\\cup L_{i,2t}\\) is a clique. For each \\(i\\) and \\(0\\le t<q_i\\), there is at least one edge between \\(L_{i,2t}\\) and \\(L_{i,2t+1}\\). Every edge between distinct cliques joins two layers of one of these pairs.",
-          "title": "Graphs attaining the independence bound for the triameter (Hak–Kozerenko, Question 1 at k = 1)",
+          "title": "Graphs attaining the independence-number bound for the triameter in Hak–Kozerenko’s Question 1 with k equal to one",
           "value": "The classification specifies the adjacency structure of all equality graphs. It determines which groups of vertices must be cliques and where edges between them can occur."
         },
         "zh": {
           "statement": "设 \\(G\\) 是至少有三个顶点的有限连通无向简单图。记 \\(\\alpha(G)\\) 为 \\(G\\) 的独立数，\\(\\operatorname{tr}(G)\\) 为顶点三元组的三项两两距离之和的最大值，即 \\(G\\) 的三直径。刻画满足 \\(\\operatorname{tr}(G)=4\\alpha(G)-1\\) 的图。证明该等式成立当且仅当 \\(G\\) 具有以下结构。\n\n对每个 \\(i\\in\\{0,1,2\\}\\)，选取整数 \\(q_i\\ge 0\\)。把顶点集划分为非空层 \\(L_{i,d}\\)，其中 \\(0\\le d\\le 2q_i\\)。三个 \\(L_{i,0}\\) 合成一个中心团。对每个 \\(i\\) 和 \\(1\\le t\\le q_i\\)，\\(L_{i,2t-1}\\cup L_{i,2t}\\) 构成一个团。对每个 \\(i\\) 和 \\(0\\le t<q_i\\)，\\(L_{i,2t}\\) 与 \\(L_{i,2t+1}\\) 之间至少有一条边。不同团之间的每条边都连接上述某一对层。",
-          "title": "达到三直径独立数上界的图（Hak–Kozerenko 问题 1 的 k = 1 情形）",
+          "title": "三直径达到独立数上界的图（Hak–Kozerenko 问题 1，参数 k 为一）",
           "value": "这个分类刻画所有达到上界的图的邻接结构，确定哪些顶点组必须构成团，以及团与团之间可以在哪些位置连边。"
         }
       },
@@ -29,11 +29,11 @@
           "Artem Hak",
           "Sergiy Kozerenko"
         ],
-        "locator": "arXiv:2611.17259v1, §7, Question 1 at k = 1 (printed p. 19), specializing Theorem 1.1, inequality (1), and using Corollary 5.1, inequality (5).",
+        "locator": "Section Seven, Question One at packing parameter one, on printed page nineteen of the cited preprint. Theorem One point One gives the packing bound in inequality number one. Corollary Five point One gives the independence-number specialization in inequality number five.",
         "path": "README.md",
-        "prior_credit": "Hak and Kozerenko give the three distances of a triametral triple in the equality case in the proof of Theorem 1.1 (printed p. 10) and give sharpness examples for the independence bound after Corollary 5.1 (printed p. 12). The TrureTuring contributors prove the full k = 1 classification in question1, including both directions of the clique-chain characterization.",
-        "revision": "bb4335edeab15b9a5a37918304afee0dcbbbdc89",
-        "sha256": "dd560a40ebac3b43f3e919b032f0919472c16fb7b0fd2a830fd51d15fcea2a76"
+        "prior_credit": "Artem Hak and Sergiy Kozerenko posed Question One and gave the distances for a triametral triple in the equality case, as well as examples attaining the independence-number bound. Trureturing contributors proved both directions of the complete split clique-chain classification for packing parameter one.",
+        "revision": "bbe52bc92b0b41069908cd64bede9de1d99559a0",
+        "sha256": "ce6a368817f467237594cc00952a408f8f3e822acb51dfd88d12f42c623898f4"
       },
       "state": "preparing",
       "target_digest": "f56bafcf23e20fbfb08ec5f8d102d51a793f34def485d6976029588c2b26bb80"
