@@ -30,7 +30,7 @@ Location: Section Seven, Question One at packing parameter one, on printed page 
 
 Artem Hak and Sergiy Kozerenko posed Question One and gave the distances for a triametral triple in the equality case, as well as examples attaining the independence-number bound. Trureturing contributors proved both directions of the complete split clique-chain classification for packing parameter one.
 
-Previous manuscript commit: `bb4335edeab15b9a5a37918304afee0dcbbbdc89`
+Previous manuscript commit: `bbe52bc92b0b41069908cd64bede9de1d99559a0`
 
 ## 中文题名
 
@@ -41,6 +41,10 @@ Previous manuscript commit: `bb4335edeab15b9a5a37918304afee0dcbbbdc89`
 设 \(G\) 是至少有三个顶点的有限连通无向简单图。记 \(\alpha(G)\) 为 \(G\) 的独立数，\(\operatorname{tr}(G)\) 为顶点三元组的三项两两距离之和的最大值，即 \(G\) 的三直径。刻画满足 \(\operatorname{tr}(G)=4\alpha(G)-1\) 的图。证明该等式成立当且仅当 \(G\) 具有以下结构。
 
 对每个 \(i\in\{0,1,2\}\)，选取整数 \(q_i\ge 0\)。把顶点集划分为非空层 \(L_{i,d}\)，其中 \(0\le d\le 2q_i\)。三个 \(L_{i,0}\) 合成一个中心团。对每个 \(i\) 和 \(1\le t\le q_i\)，\(L_{i,2t-1}\cup L_{i,2t}\) 构成一个团。对每个 \(i\) 和 \(0\le t<q_i\)，\(L_{i,2t}\) 与 \(L_{i,2t+1}\) 之间至少有一条边。不同团之间的每条边都连接上述某一对层。
+
+## 中文假设
+
+距离按最短路径所含的边数计。三元组允许重复顶点。独立数是独立顶点集的最大基数。每个 \(q_i\) 都可以取零。指定层对之间的边可取该层对全部可能边的任意非空子集。
 
 ## 中文来源说明
 
