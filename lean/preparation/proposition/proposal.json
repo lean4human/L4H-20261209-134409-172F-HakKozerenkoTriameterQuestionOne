@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(G\\) be a finite simple connected undirected graph with at least three vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type u) [Fintype V] (G : SimpleGraph V), G.Connected → 3 ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(\\alpha(G)\\) for its independence number and \\(\\operatorname{tr}(G)\\) for the maximum, over all triples of vertices, of the sum of their three pairwise distances.",
+      "id": "triameter-and-distance",
+      "lean_fragment": "noncomputable def HakKozerenkoTriameter.perimeter {V : Type*} (G : SimpleGraph V)\n    (a : Fin 3 → V) : ℕ :=\n  G.dist (a 0) (a 1) + G.dist (a 0) (a 2) + G.dist (a 1) (a 2)\n\nnoncomputable def HakKozerenkoTriameter.triameter {V : Type*} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  Finset.univ.sup (HakKozerenkoTriameter.perimeter G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distances are shortest-path lengths in edges. The three vertices in a triple may repeat.",
+      "id": "shortest-paths-and-repeated-vertices",
+      "lean_fragment": "    (a : Fin 3 → V) : ℕ :=\n  G.dist (a 0) (a 1) + G.dist (a 0) (a 2) + G.dist (a 1) (a 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independence number is the largest cardinality of an independent vertex set.",
+      "id": "independence-number",
+      "lean_fragment": "HakKozerenkoTriameter.triameter G = 4 * G.indepNum - 1 ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the graphs for which \\(\\operatorname{tr}(G)=4\\alpha(G)-1\\). Prove that this equality holds exactly when the following description applies.",
+      "id": "equality-classification",
+      "lean_fragment": "    (HakKozerenkoTriameter.triameter G = 4 * G.indepNum - 1 ↔\n      ∃ (q : Fin 3 → ℕ) (f : V → HakKozerenkoTriameter.Layer q),\n        HakKozerenkoTriameter.CliqueChains G q f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(i\\in\\{0,1,2\\}\\), choose an integer \\(q_i\\ge 0\\). Partition the vertex set into nonempty layers \\(L_{i,d}\\) for \\(0\\le d\\le 2q_i\\).",
+      "id": "nonempty-layer-partition",
+      "lean_fragment": "    (q : Fin 3 → ℕ) (f : V → HakKozerenkoTriameter.Layer q) : Prop where\n  layers_nonempty : Function.Surjective f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three layers \\(L_{i,0}\\) together form a central clique.",
+      "id": "central-clique",
+      "lean_fragment": "def HakKozerenkoTriameter.block {q : Fin 3 → ℕ}\n    (x : HakKozerenkoTriameter.Layer q) : HakKozerenkoTriameter.BlockIndex q :=\n  if h : x.2.val = 0 then none else\n    some ⟨x.1, ⟨(x.2.val - 1) / 2, by\n      have hd := x.2.isLt\n      omega⟩⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(i\\) and \\(1\\le t\\le q_i\\), the union \\(L_{i,2t-1}\\cup L_{i,2t}\\) is a clique.",
+      "id": "peripheral-cliques",
+      "lean_fragment": "  within_cliques : ∀ x y, x ≠ y →\n    HakKozerenkoTriameter.block (f x) = HakKozerenkoTriameter.block (f y) → G.Adj x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(i\\) and \\(0\\le t<q_i\\), there is at least one edge between \\(L_{i,2t}\\) and \\(L_{i,2t+1}\\).",
+      "id": "interfaces-have-edges",
+      "lean_fragment": "def HakKozerenkoTriameter.Interface {q : Fin 3 → ℕ}\n    (x y : HakKozerenkoTriameter.Layer q) : Prop :=\n  x.1 = y.1 ∧\n    ((x.2.val % 2 = 0 ∧ x.2.val + 1 = y.2.val) ∨\n      (y.2.val % 2 = 0 ∧ y.2.val + 1 = x.2.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every edge between distinct cliques joins two layers of one of these pairs.",
+      "id": "cross-clique-edge-restriction",
+      "lean_fragment": "  allowed_edges : ∀ x y, G.Adj x y →\n    HakKozerenkoTriameter.block (f x) = HakKozerenkoTriameter.block (f y) ∨\n      HakKozerenkoTriameter.Interface (f x) (f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Any \\(q_i\\) may be zero. The edge set at each specified pair of layers may be any nonempty subset of the possible edges between those layers.",
+      "id": "zero-length-and-permitted-interface-edges",
+      "lean_fragment": "  allowed_edges : ∀ x y, G.Adj x y →\n    HakKozerenkoTriameter.block (f x) = HakKozerenkoTriameter.block (f y) ∨\n      HakKozerenkoTriameter.Interface (f x) (f y)\n  interfaces_nonempty : ∀ u v, HakKozerenkoTriameter.Interface u v →\n    ∃ x y, G.Adj x y ∧ f x = u ∧ f y = v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ecc2e25dd987c84cbd4cac16c33d4e804d4c6285",
+  "reading": {
+    "en": {
+      "contribution": "The characterization identifies exactly when the triameter is four times the independence number minus one. It describes a central clique and three chains of split cliques. Edges between cliques are confined to specified consecutive pairs of layers, and each such pair has at least one edge.",
+      "credit": "Artem Hak and Sergiy Kozerenko posed Question One and proved the bound, the restrictions on distances in attaining triples, and the existence of equality examples. Trureturing contributors proved the necessary and sufficient structural conditions for packing parameter one.",
+      "motivation": "Artem Hak and Sergiy Kozerenko give a sharp upper bound for the triameter in terms of distance packings and determine the three pairwise distances in a triple attaining the bound. Question One asks for the full structure of the attaining graphs, explicitly for packing parameter one.",
+      "statement": "Let \\(G\\) be a finite simple connected undirected graph with at least three vertices. Write \\(\\alpha(G)\\) for its independence number and \\(\\operatorname{tr}(G)\\) for the maximum, over all triples of vertices, of the sum of their three pairwise distances. Characterize the graphs for which \\(\\operatorname{tr}(G)=4\\alpha(G)-1\\). Prove that this equality holds exactly when the following description applies.\n\nFor each \\(i\\in\\{0,1,2\\}\\), choose an integer \\(q_i\\ge 0\\). Partition the vertex set into nonempty layers \\(L_{i,d}\\) for \\(0\\le d\\le 2q_i\\). The three layers \\(L_{i,0}\\) together form a central clique. For each \\(i\\) and \\(1\\le t\\le q_i\\), the union \\(L_{i,2t-1}\\cup L_{i,2t}\\) is a clique. For each \\(i\\) and \\(0\\le t<q_i\\), there is at least one edge between \\(L_{i,2t}\\) and \\(L_{i,2t+1}\\). Every edge between distinct cliques joins two layers of one of these pairs.",
+      "title": "Graphs attaining the independence-number bound for the triameter in Hak–Kozerenko’s Question 1 with k equal to one"
+    },
+    "zh": {
+      "contribution": "该刻画给出三直径等于独立数的四倍减一的充要条件。图由一个中心团和三条分层团链组成。不同团之间的边只出现在指定的相邻层对，每个层对至少有一条边。",
+      "credit": "Artem Hak 和 Sergiy Kozerenko 提出问题一，证明上界和取等三元组的距离条件，并给出取等实例。Trureturing 贡献者证明了距离打包参数为一时该结构刻画的充分性和必要性。",
+      "motivation": "Artem Hak 和 Sergiy Kozerenko 给出以距离打包数表示的三直径锐上界，并确定了取等时三直径三元组的三项两两距离。问题一明确询问距离打包参数为一时所有等号图的结构。",
+      "statement": "设 \\(G\\) 是至少有三个顶点的有限连通无向简单图。记 \\(\\alpha(G)\\) 为 \\(G\\) 的独立数，\\(\\operatorname{tr}(G)\\) 为顶点三元组的三项两两距离之和的最大值，即 \\(G\\) 的三直径。刻画满足 \\(\\operatorname{tr}(G)=4\\alpha(G)-1\\) 的图。证明该等式成立当且仅当 \\(G\\) 具有以下结构。\n\n对每个 \\(i\\in\\{0,1,2\\}\\)，选取整数 \\(q_i\\ge 0\\)。把顶点集划分为非空层 \\(L_{i,d}\\)，其中 \\(0\\le d\\le 2q_i\\)。三个 \\(L_{i,0}\\) 合成一个中心团。对每个 \\(i\\) 和 \\(1\\le t\\le q_i\\)，\\(L_{i,2t-1}\\cup L_{i,2t}\\) 构成一个团。对每个 \\(i\\) 和 \\(0\\le t<q_i\\)，\\(L_{i,2t}\\) 与 \\(L_{i,2t+1}\\) 之间至少有一条边。不同团之间的每条边都连接上述某一对层。",
+      "title": "三直径达到独立数上界的图（Hak–Kozerenko 问题 1，参数 k 为一）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134409-172F-HakKozerenkoTriameterQuestionOne",
+  "review_scope": {
+    "boundary_cases": "Three vertices are allowed. Triples may repeat vertices, each chain may have length zero, and an interface may consist of a single edge. The graph domain ensures positive independence number so the displayed natural-number subtraction represents ordinary subtraction.",
+    "correspondence": {
+      "conclusion": "An admissible graph attains the independence-number bound exactly when it admits a partition into the nonempty layers of the central clique and three chains, with arbitrary nonempty edges on each prescribed interface.",
+      "correspondence": "The Lean equivalence pairs the equality with an existential length function and labeling. The structure fields encode surjectivity onto layers, adjacency within each clique, confinement of cross-clique edges to interfaces, and an adjacency witness for every interface.",
+      "definitions": "The paper defines edge-count shortest-path distance, the largest independent-set size, and the maximum of the sum of all three pairwise distances over vertex triples. The frozen classification defines layers by fibers of a labeling map.",
+      "hypotheses": "Section Two assumes finite simple undirected graphs. Theorem One point One and Corollary Five point One impose connectedness and at least three vertices. All these conditions appear in the Lean target.",
+      "reviewer": "site-review-bWp07yI2DTEhCigIKQ2o2JqfIch1S-RL47Wqe91Rnf0",
+      "scope": "This theorem answers the explicitly named parameter-one case of Question One. The source authors receive credit for the question and their bounds. The complete characterization comes from the fixed Trureturing result.",
+      "source_statement": "Hak and Kozerenko ask in Section Seven, Question One, to characterize every graph attaining the bound, explicitly including the case of packing parameter one. Inequality Five is the independence-number bound in this case."
+    },
+    "dependencies": "The target uses Mathlib finite types, simple graphs, graph distance, independence number and the supremum of a finite family of natural numbers. The statement encodes the classification locally. The solution cites the separately pinned Trureturing declaration.",
+    "domains": "The universal domain comprises finite connected simple undirected graphs on at least three vertices. Graph triples are ordered maps from a three-element index set and each chain length is a natural number.",
+    "nonvacuity": "The triangle has triameter three and independence number one. Taking three singleton root layers and zero lengths on all chains gives the witnesses, so equality and the structural condition are realized in the stated domain.",
+    "preparer": "site-publication-ecc2e25dd987c84cbd4cac16c33d4e804d4c6285",
+    "reviewer": "site-review-bWp07yI2DTEhCigIKQ2o2JqfIch1S-RL47Wqe91Rnf0",
+    "source_sha256": "90eea3d85bc885cad91cba4a08078ebba96eba689ba151729e3f39e89adeb396",
+    "target_digest": "f56bafcf23e20fbfb08ec5f8d102d51a793f34def485d6976029588c2b26bb80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Artem Hak",
+      "Sergiy Kozerenko"
+    ],
+    "locator": "Section Seven, Question One at packing parameter one, on printed page nineteen of the cited preprint. Theorem One point One gives the packing bound in inequality number one. Corollary Five point One gives the independence-number specialization in inequality number five.",
+    "path": "README.md",
+    "prior_credit": "Artem Hak and Sergiy Kozerenko posed Question One and gave the distances for a triametral triple in the equality case, as well as examples attaining the independence-number bound. Trureturing contributors proved both directions of the complete split clique-chain classification for packing parameter one.",
+    "revision": "ecc2e25dd987c84cbd4cac16c33d4e804d4c6285",
+    "sha256": "90eea3d85bc885cad91cba4a08078ebba96eba689ba151729e3f39e89adeb396"
+  },
+  "source_digest": "90eea3d85bc885cad91cba4a08078ebba96eba689ba151729e3f39e89adeb396",
+  "sources": {
+    "README.md": {
+      "sha256": "90eea3d85bc885cad91cba4a08078ebba96eba689ba151729e3f39e89adeb396"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\nuniverse u\n\n/-- The sum of the three distances of a vertex triple, with repetitions allowed. -/\nnoncomputable def HakKozerenkoTriameter.perimeter {V : Type*} (G : SimpleGraph V)\n    (a : Fin 3 → V) : ℕ :=\n  G.dist (a 0) (a 1) + G.dist (a 0) (a 2) + G.dist (a 1) (a 2)\n\nnoncomputable def HakKozerenkoTriameter.triameter {V : Type*} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  Finset.univ.sup (HakKozerenkoTriameter.perimeter G)\n\n/-- The layer on chain i at a depth from zero through 2 q(i). -/\nabbrev HakKozerenkoTriameter.Layer (q : Fin 3 → ℕ) :=\n  Σ i : Fin 3, Fin (2 * q i + 1)\n\nabbrev HakKozerenkoTriameter.BlockIndex (q : Fin 3 → ℕ) :=\n  Option (Σ i : Fin 3, Fin (q i))\n\n/-- The three depth-zero layers share a block. Each positive pair 2t−1, 2t is a block. -/\ndef HakKozerenkoTriameter.block {q : Fin 3 → ℕ}\n    (x : HakKozerenkoTriameter.Layer q) : HakKozerenkoTriameter.BlockIndex q :=\n  if h : x.2.val = 0 then none else\n    some ⟨x.1, ⟨(x.2.val - 1) / 2, by\n      have hd := x.2.isLt\n      omega⟩⟩\n\n/-- An interface joins consecutive layers from different blocks on the same chain. -/\ndef HakKozerenkoTriameter.Interface {q : Fin 3 → ℕ}\n    (x y : HakKozerenkoTriameter.Layer q) : Prop :=\n  x.1 = y.1 ∧\n    ((x.2.val % 2 = 0 ∧ x.2.val + 1 = y.2.val) ∨\n      (y.2.val % 2 = 0 ∧ y.2.val + 1 = x.2.val))\n\n/-- The layer fibers partition the vertices into the central and peripheral cliques. -/\nstructure HakKozerenkoTriameter.CliqueChains {V : Type*} (G : SimpleGraph V)\n    (q : Fin 3 → ℕ) (f : V → HakKozerenkoTriameter.Layer q) : Prop where\n  layers_nonempty : Function.Surjective f\n  within_cliques : ∀ x y, x ≠ y →\n    HakKozerenkoTriameter.block (f x) = HakKozerenkoTriameter.block (f y) → G.Adj x y\n  allowed_edges : ∀ x y, G.Adj x y →\n    HakKozerenkoTriameter.block (f x) = HakKozerenkoTriameter.block (f y) ∨\n      HakKozerenkoTriameter.Interface (f x) (f y)\n  interfaces_nonempty : ∀ u v, HakKozerenkoTriameter.Interface u v →\n    ∃ x y, G.Adj x y ∧ f x = u ∧ f y = v\n\n/-- Hak–Kozerenko, Question 1 at k = 1, on the source's graph domain. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type u) [Fintype V] (G : SimpleGraph V), G.Connected → 3 ≤ Fintype.card V →\n    (HakKozerenkoTriameter.triameter G = 4 * G.indepNum - 1 ↔\n      ∃ (q : Fin 3 → ℕ) (f : V → HakKozerenkoTriameter.Layer q),\n        HakKozerenkoTriameter.CliqueChains G q f)\n",
+    "state": "preparing",
+    "target_digest": "f56bafcf23e20fbfb08ec5f8d102d51a793f34def485d6976029588c2b26bb80"
+  },
+  "target_id": "proposition"
+}

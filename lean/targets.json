@@ -24,6 +24,30 @@
           "value": "这个分类刻画所有达到上界的图的邻接结构，确定哪些顶点组必须构成团，以及团与团之间可以在哪些位置连边。"
         }
       },
+      "review": {
+        "boundary_cases": "Three vertices are allowed. Triples may repeat vertices, each chain may have length zero, and an interface may consist of a single edge. The graph domain ensures positive independence number so the displayed natural-number subtraction represents ordinary subtraction.",
+        "correspondence": {
+          "conclusion": "An admissible graph attains the independence-number bound exactly when it admits a partition into the nonempty layers of the central clique and three chains, with arbitrary nonempty edges on each prescribed interface.",
+          "correspondence": "The Lean equivalence pairs the equality with an existential length function and labeling. The structure fields encode surjectivity onto layers, adjacency within each clique, confinement of cross-clique edges to interfaces, and an adjacency witness for every interface.",
+          "definitions": "The paper defines edge-count shortest-path distance, the largest independent-set size, and the maximum of the sum of all three pairwise distances over vertex triples. The frozen classification defines layers by fibers of a labeling map.",
+          "hypotheses": "Section Two assumes finite simple undirected graphs. Theorem One point One and Corollary Five point One impose connectedness and at least three vertices. All these conditions appear in the Lean target.",
+          "reviewer": "site-review-bWp07yI2DTEhCigIKQ2o2JqfIch1S-RL47Wqe91Rnf0",
+          "scope": "This theorem answers the explicitly named parameter-one case of Question One. The source authors receive credit for the question and their bounds. The complete characterization comes from the fixed Trureturing result.",
+          "source_statement": "Hak and Kozerenko ask in Section Seven, Question One, to characterize every graph attaining the bound, explicitly including the case of packing parameter one. Inequality Five is the independence-number bound in this case."
+        },
+        "dependencies": "The target uses Mathlib finite types, simple graphs, graph distance, independence number and the supremum of a finite family of natural numbers. The statement encodes the classification locally. The solution cites the separately pinned Trureturing declaration.",
+        "domains": "The universal domain comprises finite connected simple undirected graphs on at least three vertices. Graph triples are ordered maps from a three-element index set and each chain length is a natural number.",
+        "evidence": {
+          "audit_sha256": "8779485777fca0f33599834a5adf00be4f5f93caeb9a6cd024f4f67864574b08",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c767c890c4e81fc9a691c5ca00a8c2e495721cc605b997ee33bb286be00fb3ba"
+        },
+        "nonvacuity": "The triangle has triameter three and independence number one. Taking three singleton root layers and zero lengths on all chains gives the witnesses, so equality and the structural condition are realized in the stated domain.",
+        "preparer": "site-publication-ecc2e25dd987c84cbd4cac16c33d4e804d4c6285",
+        "reviewer": "site-review-bWp07yI2DTEhCigIKQ2o2JqfIch1S-RL47Wqe91Rnf0",
+        "source_sha256": "90eea3d85bc885cad91cba4a08078ebba96eba689ba151729e3f39e89adeb396",
+        "target_digest": "f56bafcf23e20fbfb08ec5f8d102d51a793f34def485d6976029588c2b26bb80"
+      },
       "source": {
         "authors": [
           "Artem Hak",
@@ -35,7 +59,7 @@
         "revision": "ecc2e25dd987c84cbd4cac16c33d4e804d4c6285",
         "sha256": "90eea3d85bc885cad91cba4a08078ebba96eba689ba151729e3f39e89adeb396"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f56bafcf23e20fbfb08ec5f8d102d51a793f34def485d6976029588c2b26bb80"
     }
   }
