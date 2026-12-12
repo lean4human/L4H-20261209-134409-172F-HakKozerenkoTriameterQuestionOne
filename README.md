@@ -1,4 +1,4 @@
-# Graphs attaining the independence bound for the triameter (Hak–Kozerenko, Question 1 at k = 1)
+# Graphs attaining the independence-number bound for the triameter in Hak–Kozerenko’s Question 1 with k equal to one
 
 ## Original statement
 
@@ -8,11 +8,35 @@ For each \(i\in\{0,1,2\}\), choose an integer \(q_i\ge 0\). Partition the vertex
 
 ## Source or original work
 
-Artem Hak and Sergiy Kozerenko, Triameter, distance packings, and vertex connectivity, arXiv:2611.17259v1 (2026). Section 7, Question 1, the case k = 1 (printed p. 19).
+Artem Hak and Sergiy Kozerenko, Triameter, distance packings, and vertex connectivity, arXiv:2611.17259v1 (2026). Section Seven, Question One at packing parameter one (printed page nineteen).
 
 ## Definitions and assumptions
 
 Distances are shortest-path lengths in edges. The three vertices in a triple may repeat. The independence number is the largest cardinality of an independent vertex set. Any \(q_i\) may be zero. The edge set at each specified pair of layers may be any nonempty subset of the possible edges between those layers.
+
+## Source attribution
+
+Authors: Artem Hak, Sergiy Kozerenko
+
+Location: Section Seven, Question One at packing parameter one, on printed page nineteen of the cited preprint. Theorem One point One gives the packing bound in inequality number one. Corollary Five point One gives the independence-number specialization in inequality number five.
+
+Artem Hak and Sergiy Kozerenko posed Question One and gave the distances for a triametral triple in the equality case, as well as examples attaining the independence-number bound. Trureturing contributors proved both directions of the complete split clique-chain classification for packing parameter one.
+
+Previous manuscript commit: `bb4335edeab15b9a5a37918304afee0dcbbbdc89`
+
+## 中文题名
+
+三直径达到独立数上界的图（Hak–Kozerenko 问题 1，参数 k 为一）
+
+## 中文题面
+
+设 \(G\) 是至少有三个顶点的有限连通无向简单图。记 \(\alpha(G)\) 为 \(G\) 的独立数，\(\operatorname{tr}(G)\) 为顶点三元组的三项两两距离之和的最大值，即 \(G\) 的三直径。刻画满足 \(\operatorname{tr}(G)=4\alpha(G)-1\) 的图。证明该等式成立当且仅当 \(G\) 具有以下结构。
+
+对每个 \(i\in\{0,1,2\}\)，选取整数 \(q_i\ge 0\)。把顶点集划分为非空层 \(L_{i,d}\)，其中 \(0\le d\le 2q_i\)。三个 \(L_{i,0}\) 合成一个中心团。对每个 \(i\) 和 \(1\le t\le q_i\)，\(L_{i,2t-1}\cup L_{i,2t}\) 构成一个团。对每个 \(i\) 和 \(0\le t<q_i\)，\(L_{i,2t}\) 与 \(L_{i,2t+1}\) 之间至少有一条边。不同团之间的每条边都连接上述某一对层。
+
+## 中文来源说明
+
+Artem Hak and Sergiy Kozerenko, Triameter, distance packings, and vertex connectivity, arXiv:2611.17259v1 (2026). 第七节问题一中距离打包参数为一的情形（印刷第十九页）。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
